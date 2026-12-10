@@ -121,6 +121,6 @@ Stop at any time: the E-stop, holding Esc, or `touch ~/STOP_POLICY`.
 | Diffusion Policy, with object tokens | `stacking/diffusion_policy_ict.pt` | `pick_place/diffusion_policy_ict.pt` | `nut_assembly/diffusion_policy_ict.pt` |
 | Camera study (D435, moved camera) | `stacking/humanego_camera_study.pt` | | |
 
-Run any of them in the twin with `--policy-type flow | act | dp`. Download them from the [v1.0 release](../../releases/tag/v1.0) into `checkpoints/<task>/`.
+Run any of them in the twin with `--policy-type flow | act | dp`. After cloning, run `bash checkpoints/join.sh` once (the larger files are stored in parts).
 
 <sub>Builds on HumanEgo. Includes the Franka Panda model from MuJoCo Menagerie and wrappers from hil-serl and ConRFT (Apache-2.0), and an ml2ss client adapted from hl2ss (MIT).</sub>
