@@ -112,12 +112,15 @@ Stop at any time: the E-stop, holding Esc, or `touch ~/STOP_POLICY`.
 
 ## Checkpoints
 
-| Task | DepthPose | ACT | Diffusion Policy |
+| | Stacking | Pick and place | Nut assembly |
 |---|---|---|---|
-| Stacking | `stacking/humanego.pt` | `stacking/act.pt` | `stacking/diffusion_policy.pt` |
-| Pick and place | `pick_place/humanego.pt` | `pick_place/act.pt` | `pick_place/diffusion_policy.pt` |
-| Nut assembly | `nut_assembly/humanego.pt` | `nut_assembly/act.pt` | `nut_assembly/diffusion_policy.pt` |
+| DepthPose | `stacking/humanego.pt` | `pick_place/humanego.pt` | `nut_assembly/humanego.pt` |
+| ACT, end-to-end | `stacking/act.pt` | `pick_place/act.pt` | `nut_assembly/act.pt` |
+| Diffusion Policy, end-to-end | `stacking/diffusion_policy.pt` | `pick_place/diffusion_policy.pt` | `nut_assembly/diffusion_policy.pt` |
+| ACT, with object tokens | | `pick_place/act_ict.pt` | `nut_assembly/act_ict.pt` |
+| Diffusion Policy, with object tokens | `stacking/diffusion_policy_ict.pt` | `pick_place/diffusion_policy_ict.pt` | `nut_assembly/diffusion_policy_ict.pt` |
+| Camera study (D435, moved camera) | `stacking/humanego_camera_study.pt` | | |
 
-Download them from the [v1.0 release](../../releases/tag/v1.0) into `checkpoints/<task>/`.
+Run any of them in the twin with `--policy-type flow | act | dp`. Download them from the [v1.0 release](../../releases/tag/v1.0) into `checkpoints/<task>/`.
 
 <sub>Builds on HumanEgo. Includes the Franka Panda model from MuJoCo Menagerie and wrappers from hil-serl and ConRFT (Apache-2.0), and an ml2ss client adapted from hl2ss (MIT).</sub>
