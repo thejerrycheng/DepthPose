@@ -1,30 +1,18 @@
-# core: curation, training, twin
-numpy
-scipy
-opencv-python
-mujoco>=3.1
-torch
-torchvision
-open3d
-imageio[ffmpeg]
-matplotlib
-# real robot and cameras
-pyrealsense2
-websockets
-requests
-urllib3
-pyyaml
-# Magic Leap 2 streaming
-av
+# Real robot, data curation, policy training and the real2sim twin (tested with Python 3.10)
+torch==2.4.1
+torchvision==0.19.1
+numpy==2.2.6
+scipy==1.15.3
+opencv-python==4.11.0.86
+mujoco==3.17.0
+open3d==0.19.0
+imageio==2.38.0
+imageio-ffmpeg==0.8.2
+matplotlib==3.10.9
+pyrealsense2==2.59.2.11152
+websockets==16.1.1
+requests==2.34.2
+urllib3==2.8.0
+PyYAML==6.0.4
+av==17.1.0
 pyzdepth
-# simulation (Robosuite) and teleoperation
-robosuite
-gymnasium
-absl-py
-tqdm
-pyquaternion
-mediapipe
-easyhid
-huggingface_hub
-cotracker @ git+https://github.com/facebookresearch/co-tracker
-jax   # simulation demo tools
