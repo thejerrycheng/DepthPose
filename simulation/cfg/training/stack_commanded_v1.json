@@ -1,0 +1,71 @@
+{
+  "schema": "humanego_commanded_tcp_v1",
+  "description": "Explicit reconstruction assumptions for the November 2026 Stack (stack_umi) Panda recordings, from the collector's StackUMIEnvConfig (subclass of StackEnvConfig): base pose (matches the demos' registered task_reset_robot_base_pose_mujoco), tight safety box (table centre +-10 cm in x/y, roll pi+-0.2, pitch +-0.2, z up to table + 0.5 m), kp 150, 30 Hz, action scale 1. Replay-verified on 20 demos (2307 steps): replayed TCP vs recorded median 0.2 mm, max 2.7 mm; target residual max 0.013 mm on unclipped steps.",
+  "world_to_base": [
+    [
+      1,
+      0,
+      0,
+      0.56
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      -0.912
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "action_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "action_low": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "action_high": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pose_low": [
+    0.4600000000000001,
+    -0.1,
+    -0.09699999999999998,
+    2.941592653589793,
+    -0.2,
+    -3.141592653589793
+  ],
+  "pose_high": [
+    0.66,
+    0.1,
+    0.388,
+    3.3415926535897933,
+    0.2,
+    3.141592653589793
+  ],
+  "control_frequency_hz": 30,
+  "collection_controller_kp": 150
+}

@@ -1,0 +1,30 @@
+# core: curation, training, twin
+numpy
+scipy
+opencv-python
+mujoco>=3.1
+torch
+torchvision
+open3d
+imageio[ffmpeg]
+matplotlib
+# real robot and cameras
+pyrealsense2
+websockets
+requests
+urllib3
+pyyaml
+# Magic Leap 2 streaming
+av
+pyzdepth
+# simulation (Robosuite) and teleoperation
+robosuite
+gymnasium
+absl-py
+tqdm
+pyquaternion
+mediapipe
+easyhid
+huggingface_hub
+cotracker @ git+https://github.com/facebookresearch/co-tracker
+jax   # simulation demo tools

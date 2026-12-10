@@ -1,0 +1,13 @@
+{
+  "schema": "humanego_commanded_tcp_v1",
+  "description": "Explicit reconstruction assumptions for the November 2026 Lift Panda recordings (LiftEnvConfig: base pose, safety box, kp 150, 30 Hz). The Lift demo metadata does not record the action scale; 1.0 (LiftEnvConfig.ACTION_SCALE) was verified by replaying recorded actions. Review before using other datasets.",
+  "world_to_base": [[1, 0, 0, 0.56], [0, 1, 0, 0], [0, 0, 1, -0.912], [0, 0, 0, 1]],
+  "action_scale": [1.0, 1.0, 1.0],
+  "action_scale_unrecorded_in_demos": true,
+  "action_low": [-1, -1, -1, -1, -1, -1, -1],
+  "action_high": [1, 1, 1, 1, 1, 1, 1],
+  "pose_low": [-0.44, -1.0, -0.097, 1.6415926535897931, -1.5, -3.141592653589793],
+  "pose_high": [1.56, 1.0, 0.388, 4.641592653589793, 1.5, 3.141592653589793],
+  "control_frequency_hz": 30,
+  "collection_controller_kp": 150
+}

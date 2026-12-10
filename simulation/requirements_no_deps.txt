@@ -1,0 +1,4 @@
+mink==0.0.11
+robosuite==1.5.2
+mediapipe==0.10.35
+opencv-contrib-python==4.10.0.84

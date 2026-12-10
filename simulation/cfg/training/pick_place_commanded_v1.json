@@ -1,0 +1,12 @@
+{
+  "schema": "humanego_commanded_tcp_v1",
+  "description": "Explicit reconstruction assumptions for the November 2026 PickPlace (bread) Panda recordings (PickPlaceEnvConfig: base pose, safety box, kp 150, 30 Hz); verified by replaying recorded actions and comparing the controller targets. Review before using other datasets.",
+  "world_to_base": [[1, 0, 0, 0.5], [0, 1, 0, 0.1], [0, 0, 1, -0.912], [0, 0, 0, 1]],
+  "action_scale": [1.0, 1.0, 1.0],
+  "action_low": [-1, -1, -1, -1, -1, -1, -1],
+  "action_high": [1, 1, 1, 1, 1, 1, 1],
+  "pose_low": [-0.4, -0.885, -0.097, 1.6415926535897931, -1.5, -3.141592653589793],
+  "pose_high": [1.6, 1.115, 0.388, 4.641592653589793, 1.5, 3.141592653589793],
+  "control_frequency_hz": 30,
+  "collection_controller_kp": 150
+}
