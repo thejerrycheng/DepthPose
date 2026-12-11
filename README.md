@@ -25,9 +25,17 @@
 
 ## Results
 
-<div align="center"><img src="media/results.png" width="620"></div>
+**Simulation.** Success rate (%) over 100 episodes per task. Error bars: 95% intervals; asterisks: significant difference from HumanEgo.
 
-Twin, 100 random start layouts per task. The baselines are end-to-end: image and gripper state, no object poses.
+<div align="center"><img src="media/sim_results.png" width="820"></div>
+
+**Real2Sim and real robot.** DepthPose trained only on human demonstrations.
+
+| Task | Real2Sim | Real robot |
+|---|---|---|
+| Stacking | 57% (57/100) | 19% (3/16) |
+| Pick and place | 80% (80/100) | 17% (3/18) |
+| Nut assembly | 74% (74/100) | 24% (5/21) |
 
 ## Setup
 
