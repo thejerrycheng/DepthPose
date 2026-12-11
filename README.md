@@ -51,13 +51,19 @@ bash checkpoints/join.sh              # once: joins the larger checkpoint files
 **Simulation** (Robosuite, run from `simulation/`)
 ```bash
 cd simulation && export PYTHONPATH=.:external/conrft/serl_robot_infra:external/hil-serl/serl_launcher
-python -m sim_env.collect_data.record_demos_octo                                            # demos with the Magic Leap 2
-python -m sim.precompute_depth_object_poses --task lift --demo-glob "demo_data/lift_200_demos/*.pkl"
-bash scripts/train_lift_paper.sh                                                            # True Pose
-bash scripts/train_lift_paper.sh --object-pose-source depth --depth-object-tracking latch   # Depth Pose Static
-bash scripts/train_lift_paper.sh --object-pose-source depth --depth-object-tracking depth   # Depth Pose Re-Estimated
-bash scripts/train_lift_paper.sh --object-pose-source triangulation                        # HumanEgo
+python -m sim_env.collect_data.record_demos_octo --exp_name lift --env_seed 500 --lift_cube_placement_mode random   # demos with the Magic Leap 2
+G="demo_data/lift_200_demos/*.pkl"
+python -m sim.precompute_depth_object_poses --task lift --demo-glob "$G"                           # Depth Pose Static
+python -m sim.precompute_depth_object_poses --task lift --demo-glob "$G" --nut-tracking depth      # Depth Pose Re-Estimated
+python -m sim.precompute_depth_object_poses --task lift --demo-glob "$G" --estimator triangulation # HumanEgo
+C=checkpoints/humanego_lift
+OUTPUT_DIR=$C/true_pose       bash scripts/train_lift_paper.sh                                                            # True Pose
+OUTPUT_DIR=$C/depth_static    bash scripts/train_lift_paper.sh --object-pose-source depth --depth-object-tracking latch   # Depth Pose Static
+OUTPUT_DIR=$C/depth_reest     bash scripts/train_lift_paper.sh --object-pose-source depth --depth-object-tracking depth   # Depth Pose Re-Estimated
+OUTPUT_DIR=$C/humanego        bash scripts/train_lift_paper.sh --object-pose-source triangulation                        # HumanEgo
+OUTPUT_DIR=$C/humanego_vision bash scripts/train_lift_paper.sh --object-pose-source triangulation --mode ict_image       # HumanEgo + Vision
 ```
+The recorder saves `demo_data/lift_<N>_demos_<id>.pkl`; move the files into one folder (here `demo_data/lift_200_demos/`) before precomputing.
 Other tasks: `python -m sim.train_humanego_{stack,pick_place,nut_assembly}`.
 
 **Real** (human demonstrations converted to robot episodes)
@@ -74,7 +80,9 @@ python -m policy.train_baseline --policy act --state proprio --processed data/pr
 **Simulation**
 ```bash
 cd simulation && export PYTHONPATH=.:external/conrft/serl_robot_infra:external/hil-serl/serl_launcher
-python -m sim.rollout_humanego_lift --checkpoint <run>/checkpoint_latest.pt --episodes 100      # also _stack, _pick_place, _nut_assembly
+python -m sim.rollout_humanego_lift --checkpoint <run>/checkpoint_latest.pt --episodes 100 \
+    --exec-horizon 16 --resample-noise --ignore-policy-done --no-realtime
+# HumanEgo checkpoints: add --object-pose-source keypoint_depth
 ```
 
 **Real2Sim** (the MuJoCo twin of the workcell, 100 random layouts)
